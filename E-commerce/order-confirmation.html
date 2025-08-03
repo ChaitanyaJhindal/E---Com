@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation - Sri Anand Advertisers</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .confirmation-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      padding: 50px;
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+    }
+    
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      animation: pulse 2s infinite;
+    }
+    
+    .success-icon::after {
+      content: "✓";
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .order-id {
+      background: #e8f5e8;
+      color: #27ae60;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 30px 0;
+      display: inline-block;
+    }
+    
+    .message {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    
+    .btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+    
+    .btn-secondary:hover {
+      background: #d5dbdb;
+    }
+    
+    .order-details {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: left;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 5px 0;
+    }
+    
+    .detail-label {
+      font-weight: 600;
+      color: #34495e;
+    }
+    
+    .detail-value {
+      color: #2c3e50;
+    }
+    
+    @media (max-width: 768px) {
+      .confirmation-container {
+        padding: 30px 20px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation-container">
+    <div class="success-icon"></div>
+    
+    <h1>Order Confirmed!</h1>
+    
+    <div class="order-id" id="orderIdDisplay">
+      Order ID: #SA1234567890
+    </div>
+    
+    <div class="message">
+      Thank you for your order! We've received your request and our team will process it shortly. 
+      You'll receive an email confirmation with tracking details once your order ships.
+    </div>
+    
+    <div class="order-details" id="orderDetails">
+      <!-- Order details will be populated here -->
+    </div>
+    
+    <div class="actions">
+      <a href="HOME/index.html" class="btn btn-primary">Continue Shopping</a>
+      <a href="#" class="btn btn-secondary" onclick="viewOrderHistory()">View Order History</a>
+    </div>
+  </div>
+  
+  <script>
+    function getCurrentUserEmail() {
+      return localStorage.getItem('useremail') || null;
+    }
+
+    // Load orders from localStorage for current user
+    function loadLocalStorageOrders() {
+      const currentUserEmail = getCurrentUserEmail();
+      if (!currentUserEmail) return [];
+
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      return orders.filter(order => 
+        order.customer && order.customer.email && 
+        order.customer.email.toLowerCase() === currentUserEmail.toLowerCase()
+      );
+    }
+
+    // Load recent orders from localStorage (last 5 minutes, any user)
+    function loadRecentLocalStorageOrders() {
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+      
+      return orders.filter(order => {
+        const orderDate = new Date(order.timestamp || order.createdAt);
+        return orderDate > fiveMinutesAgo;
+      });
+    }
+
+    // Load orders from MongoDB for current user
+    async function loadMongoDBOrders() {
+      try {
+        const currentUserEmail = getCurrentUserEmail();
+        if (!currentUserEmail) return [];
+
+        const response = await fetch(`http://localhost:3000/api/orders/${encodeURIComponent(currentUserEmail)}`);
+        if (response.ok) {
+          const orders = await response.json();
+          console.log(`✅ Loaded ${orders.length} orders from MongoDB for ${currentUserEmail}`);
+          return orders;
+        } else {
+          console.warn('Failed to fetch orders from MongoDB');
+          return [];
+        }
+      } catch (error) {
+        console.warn('MongoDB server not available:', error);
+        return [];
+      }
+    }
+
+    // Load recent orders from MongoDB (last 5 minutes, any user)
+    async function loadRecentMongoDBOrders() {
+      try {
+        const response = await fetch('http://localhost:3000/api/orders');
+        if (response.ok) {
+          const allOrders = await response.json();
+          const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+          
+          const recentOrders = allOrders.filter(order => {
+            const orderDate = new Date(order.timestamp || order.createdAt);
+            return orderDate > fiveMinutesAgo;
+          });
+          
+          console.log(`✅ Found ${recentOrders.length} recent orders from MongoDB`);
+          return recentOrders;
+        } else {
+          console.warn('Failed to fetch recent orders from MongoDB');
+          return [];
+        }
+      } catch (error) {
+        console.warn('MongoDB server not available for recent orders:', error);
+        return [];
+      }
+    }
+
+    function deduplicateOrders(orders) {
+      const seen = new Set();
+      return orders.filter(order => {
+        const key = order.orderId;
+        if (seen.has(key)) {
+          return false;
+        }
+        seen.add(key);
+        return true;
+      });
+    }
+
+    // Display order details for a given order
+    function displayOrderDetails(order) {
+      document.getElementById('orderIdDisplay').textContent = `Order ID: ${order.orderId}`;
+      
+      // Calculate totals
+      let subtotal = 0;
+      if (order.pricing && order.pricing.subtotal) {
+        subtotal = order.pricing.subtotal;
+      } else {
+        order.items.forEach(item => {
+          const price = item.price || 50;
+          subtotal += price * item.quantity;
+        });
+      }
+      
+      const tax = order.pricing && order.pricing.tax ? order.pricing.tax : (subtotal * 0.18);
+      const total = order.pricing && order.pricing.total ? order.pricing.total : (subtotal + tax);
+      
+      // Populate order details
+      const orderDetailsHtml = `
+        <div class="detail-row">
+          <span class="detail-label">Customer:</span>
+          <span class="detail-value">${order.customer.firstName} ${order.customer.lastName}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Email:</span>
+          <span class="detail-value">${order.customer.email}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Phone:</span>
+          <span class="detail-value">${order.customer.phone}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Shipping Address:</span>
+          <span class="detail-value">${order.address.street}, ${order.address.city}, ${order.address.state} - ${order.address.pincode}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Payment Method:</span>
+          <span class="detail-value">${getPaymentMethodName(order.payment && order.payment.method ? order.payment.method : order.payment)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Items:</span>
+          <span class="detail-value">${order.items.length} item(s)</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Subtotal:</span>
+          <span class="detail-value">$${subtotal.toFixed(2)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Tax (18% GST):</span>
+          <span class="detail-value">$${tax.toFixed(2)}</span>
+        </div>
+        <div class="detail-row" style="font-weight: bold; border-top: 2px solid #3498db; margin-top: 15px; padding-top: 15px;">
+          <span class="detail-label">Total Amount:</span>
+          <span class="detail-value">$${total.toFixed(2)}</span>
+        </div>
+      `;
+      
+      document.getElementById('orderDetails').innerHTML = orderDetailsHtml;
+    }
+
+    // Get the latest order from both localStorage and MongoDB for current user
+    async function loadOrderDetails() {
+      const currentUserEmail = getCurrentUserEmail();
+      if (!currentUserEmail) {
+        document.getElementById('orderIdDisplay').textContent = 'Please log in to view order details';
+        document.getElementById('orderDetails').innerHTML = `
+          <div style="text-align: center; color: #e74c3c;">
+            <p>You need to be logged in to view order confirmation.</p>
+            <a href="LOGIN/login.html" style="color: #3498db;">Click here to login</a>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        console.log(`🔍 Loading orders for user: ${currentUserEmail}`);
+        
+        // First, check for recent orders (last 5 minutes) from any user
+        console.log('🕐 Checking for recent orders (any user)...');
+        const [recentLocalOrders, recentMongoOrders] = await Promise.all([
+          Promise.resolve(loadRecentLocalStorageOrders()),
+          loadRecentMongoDBOrders()
+        ]);
+        
+        const allRecentOrders = [...recentLocalOrders, ...recentMongoOrders];
+        const uniqueRecentOrders = deduplicateOrders(allRecentOrders);
+        
+        if (uniqueRecentOrders.length > 0) {
+          // Sort recent orders by timestamp and get the latest
+          uniqueRecentOrders.sort((a, b) => {
+            const dateA = new Date(a.timestamp || a.createdAt);
+            const dateB = new Date(b.timestamp || b.createdAt);
+            return dateB - dateA;
+          });
+          
+          const latestRecentOrder = uniqueRecentOrders[0];
+          console.log(`✅ Found recent order: ${latestRecentOrder.orderId} from ${latestRecentOrder.customer.email}`);
+          displayOrderDetails(latestRecentOrder);
+          return;
+        }
+        
+        // If no recent orders, load user-specific orders
+        console.log('📋 No recent orders found, loading user-specific orders...');
+        const [localOrders, mongoOrders] = await Promise.all([
+          Promise.resolve(loadLocalStorageOrders()),
+          loadMongoDBOrders()
+        ]);
+
+        // Combine and deduplicate orders
+        const allOrders = [...localOrders, ...mongoOrders];
+        const uniqueOrders = deduplicateOrders(allOrders);
+        
+        console.log(`📦 Found ${uniqueOrders.length} total orders for ${currentUserEmail}`);
+
+        if (uniqueOrders.length === 0) {
+          document.getElementById('orderIdDisplay').textContent = 'No orders found for current user';
+          document.getElementById('orderDetails').innerHTML = `
+            <div style="text-align: center; color: #95a5a6;">
+              <p>No orders found for ${currentUserEmail}</p>
+              <p>Start shopping to place your first order!</p>
+              <a href="HOME/index.html" style="color: #3498db;">Continue Shopping</a>
+            </div>
+          `;
+          return;
+        }
+        
+        // Sort by timestamp/createdAt and get the latest order
+        uniqueOrders.sort((a, b) => {
+          const dateA = new Date(a.timestamp || a.createdAt);
+          const dateB = new Date(b.timestamp || b.createdAt);
+          return dateB - dateA;
+        });
+        
+        const latestOrder = uniqueOrders[0];
+        console.log(`✅ Displaying user-specific order: ${latestOrder.orderId}`);
+        displayOrderDetails(latestOrder);
+
+      } catch (error) {
+        console.error('Error loading order details:', error);
+        document.getElementById('orderIdDisplay').textContent = 'Error loading order details';
+        document.getElementById('orderDetails').innerHTML = `
+          <div style="text-align: center; color: #e74c3c;">
+            <p>Error loading order details. Please try again.</p>
+          </div>
+        `;
+      }
+    }
+    
+    function getPaymentMethodName(method) {
+      const methods = {
+        'cod': 'Cash on Delivery',
+        'card': 'Credit/Debit Card',
+        'upi': 'UPI Payment',
+        'netbanking': 'Net Banking'
+      };
+      return methods[method] || method;
+    }
+    
+    function viewOrderHistory() {
+      // Redirect to order history page instead of showing popup
+      window.location.href = 'order-history.html';
+    }
+    
+    // Load order details when page loads
+    document.addEventListener('DOMContentLoaded', loadOrderDetails);
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drinkware & Kitchenware - Shri Anand Advertisers</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f7f7;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .back-link {
+      color: #3777e6;
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+    <a href="../HOME/index.html" class="back-link">&larr; Back to Home</a>
+
+  <h1>Drinkware & Kitchenware</h1>
+
+  <div class="grid">
+
+    <a href="drinkware-kitchenware/water-bottles-flasks.html" class="card">
+      <img src="../assets/images/water-bottles.jpg" alt="Water Bottles & Flasks">
+      <div class="card-title">Water Bottles & Flasks</div>
+    </a>
+
+    <a href="drinkware-kitchenware/mugs-tumblers.html" class="card">
+      <img src="../assets/images/mugs-tumblers.jpg" alt="Mugs & Tumblers">
+      <div class="card-title">Mugs & Tumblers</div>
+    </a>
+
+    <a href="drinkware-kitchenware/lunch-boxes-shakers.html" class="card">
+      <img src="../assets/images/lunch-boxes.jpg" alt="Lunch Boxes & Shakers">
+      <div class="card-title">Lunch Boxes & Shakers</div>
+    </a>
+
+    <a href="drinkware-kitchenware/kitchen-dining.html" class="card">
+      <img src="../assets/images/kitchen-dining.jpg" alt="Kitchen & Dining">
+      <div class="card-title">Kitchen & Dining</div>
+    </a>
+
+  </div>
+
+</body>
+</html>

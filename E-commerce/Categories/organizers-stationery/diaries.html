@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diaries - Organizers & Stationery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto 0 auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px 0 rgba(0,0,0,0.09);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 36px;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: #fafafa;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: box-shadow 0.25s, transform 0.25s;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      padding: 0 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 295px;
+    }
+    .card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+      transform: translateY(-4px) scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: #e8e8e8;
+      padding: 0;
+      display: block;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 7px 0;
+    }
+    .card-desc {
+      font-size: 0.97rem;
+      color: #666;
+      margin-bottom: 0;
+    }
+    .back-link {
+      text-decoration: none;
+      color: #3777e6;
+      font-size: 1rem;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+      color: #174296;
+    }
+    @media (max-width: 700px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      h1 { font-size: 1.4rem; }
+      .card { min-height: 210px; padding: 14px 5px; }
+      .card img { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../organizers-stationery.html" class="back-link">&larr; Back to Organizers & Stationery</a>
+    <h1>Diaries</h1>
+
+    <div class="grid">
+      <a href="../diaries/executive-diaries/index.html" class="card">
+        <img src="../../assets/images/diaries1.jpg" alt="Executive Diaries">
+        <div class="card-title">Executive Diaries</div>
+        <div class="card-desc">Premium leather-bound diaries for executives and professionals.</div>
+      </a>
+      <a href="../diaries/personal-diaries/index.html" class="card">
+        <img src="../../assets/images/diaries2.jpg" alt="Personal Diaries">
+        <div class="card-title">Personal Diaries</div>
+        <div class="card-desc">Stylish personal diaries for daily journaling and thoughts.</div>
+      </a>
+      <a href="../diaries/pocket-diaries/index.html" class="card">
+        <img src="../../assets/images/diaries3.jpg" alt="Pocket Diaries">
+        <div class="card-title">Pocket Diaries</div>
+        <div class="card-desc">Compact portable diaries perfect for on-the-go note-taking.</div>
+      </a>
+      <a href="../diaries/designer-diaries/index.html" class="card">
+        <img src="../../assets/images/diaries4.jpg" alt="Designer Diaries">
+        <div class="card-title">Designer Diaries</div>
+        <div class="card-desc">Artistic and creative diaries with unique designs and finishes.</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

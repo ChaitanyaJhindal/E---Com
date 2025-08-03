@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order - Sri Anand Advertisers</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    
+    .header {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .back-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s ease;
+    }
+    
+    .back-link:hover {
+      color: #764ba2;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .page-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: white;
+    }
+    
+    .page-title h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    
+    .page-title p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .search-section {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .search-title {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .search-btn {
+      padding: 15px 25px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .quick-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .quick-btn {
+      padding: 10px 20px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 20px;
+      color: #495057;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    
+    .quick-btn:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+    
+    .orders-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      overflow: hidden;
+      min-height: 400px;
+    }
+    
+    .orders-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .orders-header h2 {
+      margin-bottom: 8px;
+    }
+    
+    .order-card {
+      border-bottom: 1px solid #ecf0f1;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .order-card:hover {
+      background: #f8f9fa;
+    }
+    
+    .order-card:last-child {
+      border-bottom: none;
+    }
+    
+    .order-header {
+      padding: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .order-info h3 {
+      font-weight: bold;
+      color: #2c3e50;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    
+    .order-date {
+      color: #7f8c8d;
+      font-size: 0.95rem;
+    }
+    
+    .order-quick-info {
+      text-align: right;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .status-badge {
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .status-received {
+      background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .status-processing {
+      background: linear-gradient(135deg, #cce5ff 0%, #74b9ff 100%);
+      color: #004085;
+      border: 1px solid #74b9ff;
+    }
+    
+    .status-shipped {
+      background: linear-gradient(135deg, #d4edda 0%, #00b894 100%);
+      color: #155724;
+      border: 1px solid #00b894;
+    }
+    
+    .status-delivered {
+      background: linear-gradient(135deg, #d1ecf1 0%, #00cec9 100%);
+      color: #0c5460;
+      border: 1px solid #00cec9;
+    }
+    
+    .status-cancelled {
+      background: linear-gradient(135deg, #f8d7da 0%, #e17055 100%);
+      color: #721c24;
+      border: 1px solid #e17055;
+    }
+    
+    .order-details {
+      padding: 0 25px 25px;
+      border-top: 1px solid #f0f0f0;
+      background: #fafafa;
+      display: none;
+    }
+    
+    .order-details.expanded {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        max-height: 0;
+      }
+      to {
+        opacity: 1;
+        max-height: 500px;
+      }
+    }
+    
+    .status-progress {
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+    }
+    
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+    }
+    
+    .step-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+    
+    .step-icon.completed {
+      background: #28a745;
+      color: white;
+      box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+    }
+    
+    .step-icon.current {
+      background: #667eea;
+      color: white;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(102, 126, 234, 0.1); }
+      100% { box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3); }
+    }
+    
+    .step-icon.pending {
+      background: #e9ecef;
+      color: #6c757d;
+    }
+    
+    .step-label {
+      font-size: 0.85rem;
+      text-align: center;
+      color: #666;
+      font-weight: 500;
+      margin-top: 5px;
+    }
+    
+    .progress-line {
+      position: absolute;
+      top: 22px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #e9ecef;
+      z-index: 1;
+    }
+    
+    .progress-line-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #28a745 0%, #667eea 100%);
+      transition: width 0.8s ease;
+    }
+    
+    .tracking-info {
+      margin-top: 20px;
+      padding: 20px;
+      background: #e8f4f8;
+      border-radius: 10px;
+      border-left: 4px solid #17a2b8;
+    }
+    
+    .tracking-number {
+      font-weight: 600;
+      color: #0c5460;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    
+    .refresh-status-btn {
+      background: #17a2b8;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .refresh-status-btn:hover {
+      background: #138496;
+      transform: translateY(-1px);
+    }
+    
+    .expand-arrow {
+      font-size: 1.2rem;
+      color: #666;
+      transition: transform 0.3s ease;
+    }
+    
+    .expand-arrow.rotated {
+      transform: rotate(180deg);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+    
+    .empty-title {
+      color: #2c3e50;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .empty-text {
+      color: #7f8c8d;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .user-info {
+      background: rgba(255,255,255,0.9);
+      padding: 15px;
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .logout-btn {
+      background: #e74c3c;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s ease;
+    }
+    
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+    
+    .loading-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .recent-badge {
+      background: #ff6b6b;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-left: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .search-form {
+        flex-direction: column;
+      }
+      
+      .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .progress-steps {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      
+      .progress-step {
+        flex-basis: calc(50% - 5px);
+      }
+      
+      .quick-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <a href="HOME/index.html" class="back-link">
+        ← Back to Store
+      </a>
+      <div class="user-info">
+        <span id="userDisplay">Loading...</span>
+        <button onclick="handleLogout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page-title">
+      <h1>🚚 Track Your Order</h1>
+      <p>Enter your Order ID or browse your recent orders below</p>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+      <h2 class="search-title">🔍 Quick Order Lookup</h2>
+      <form class="search-form" onsubmit="searchOrderById(event)">
+        <input 
+          type="text" 
+          class="search-input" 
+          id="orderIdInput"
+          placeholder="Enter your Order ID (e.g., SA1234567890)"
+          pattern="SA[0-9]+"
+          title="Order ID should start with SA followed by numbers"
+        >
+        <button type="submit" class="search-btn">Track Order</button>
+      </form>
+      
+      <div class="quick-actions">
+        <a href="#" class="quick-btn" onclick="showRecentOrders()">📋 Recent Orders</a>
+        <a href="#" class="quick-btn" onclick="showActiveOrders()">⚡ Active Orders</a>
+        <a href="#" class="quick-btn" onclick="showDeliveredOrders()">✅ Delivered Orders</a>
+        <a href="order-history.html" class="quick-btn">📦 Full Order History</a>
+      </div>
+    </div>
+
+    <!-- Orders Display -->
+    <div class="orders-container">
+      <div class="orders-header">
+        <h2>Your Orders</h2>
+        <p>Click on any order to view detailed tracking information</p>
+      </div>
+      <div id="ordersContent">
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+          <p>Loading your orders...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Track Order System
+    console.log('🚚 Track Order System Loaded');
+    
+    let currentUser = null;
+    let allOrders = [];
+    let filteredOrders = [];
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('📄 DOM loaded, starting track order system...');
+      
+      if (!checkUserAuthentication()) {
+        console.log('❌ Authentication failed - redirecting to login');
+        return;
+      }
+      
+      loadUserOrders();
+    });
+
+    function checkUserAuthentication() {
+      console.log('🔐 Checking user authentication...');
+      
+      const userEmail = localStorage.getItem('useremail');
+      const username = localStorage.getItem('username');
+      const token = localStorage.getItem('token');
+      
+      if (!userEmail || !username) {
+        console.log('❌ Missing authentication data');
+        document.getElementById('ordersContent').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔒</div>
+            <h3 class="empty-title">Authentication Required</h3>
+            <p class="empty-text">Please log in to track your orders.</p>
+            <a href="LOGIN/login.html" class="btn btn-primary">Login</a>
+          </div>
+        `;
+        return false;
+      }
+      
+      document.getElementById('userDisplay').textContent = `Welcome, ${username}`;
+      currentUser = { email: userEmail, name: username, token: token };
+      
+      console.log('✅ Authentication passed');
+      return true;
+    }
+
+    async function loadUserOrders() {
+      console.log('🔄 Loading user orders for tracking...');
+      
+      const currentUserEmail = localStorage.getItem('useremail');
+      
+      try {
+        // Load from MongoDB
+        const mongoOrders = await loadMongoDBOrders(currentUserEmail);
+        const localOrders = loadLocalStorageOrders();
+        
+        // Use MongoDB orders if available, fallback to local
+        const ordersToUse = mongoOrders.length > 0 ? mongoOrders : localOrders;
+        allOrders = filterOrdersByUser(ordersToUse, currentUserEmail);
+        
+        console.log(`✅ Loaded ${allOrders.length} orders for tracking`);
+        
+        // Show recent orders by default
+        showRecentOrders();
+        
+      } catch (error) {
+        console.error('❌ Error loading orders:', error);
+        
+        // Fallback to localStorage
+        const localOrders = loadLocalStorageOrders();
+        allOrders = filterOrdersByUser(localOrders, currentUserEmail);
+        
+        if (allOrders.length > 0) {
+          showRecentOrders();
+        } else {
+          showEmptyState();
+        }
+      }
+    }
+
+    function showRecentOrders() {
+      console.log('📅 Showing recent orders');
+      
+      // Sort by date (newest first) and take top 5
+      const recentOrders = [...allOrders]
+        .sort((a, b) => new Date(b.createdAt || b.timestamp) - new Date(a.createdAt || a.timestamp))
+        .slice(0, 5);
+      
+      displayOrders(recentOrders, '📅 Recent Orders');
+    }
+
+    function showActiveOrders() {
+      console.log('⚡ Showing active orders');
+      
+      const activeStatuses = ['received', 'processing', 'shipped'];
+      const activeOrders = allOrders.filter(order => 
+        activeStatuses.includes(order.status?.toLowerCase())
+      );
+      
+      displayOrders(activeOrders, '⚡ Active Orders');
+    }
+
+    function showDeliveredOrders() {
+      console.log('✅ Showing delivered orders');
+      
+      const deliveredOrders = allOrders.filter(order => 
+        order.status?.toLowerCase() === 'delivered'
+      );
+      
+      displayOrders(deliveredOrders, '✅ Delivered Orders');
+    }
+
+    function displayOrders(orders, title) {
+      const container = document.getElementById('ordersContent');
+      
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h3 class="empty-title">No Orders Found</h3>
+            <p class="empty-text">No orders match the current filter.</p>
+            <button onclick="showRecentOrders()" class="btn btn-primary">Show All Recent</button>
+          </div>
+        `;
+        return;
+      }
+      
+      // Update header
+      document.querySelector('.orders-header h2').textContent = title;
+      
+      // Generate orders HTML
+      const ordersHTML = orders.map((order, index) => {
+        const orderDate = new Date(order.createdAt || order.timestamp || Date.now());
+        const formattedDate = orderDate.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        
+        // Check if order is recent (within last 7 days)
+        const isRecent = (Date.now() - orderDate.getTime()) < (7 * 24 * 60 * 60 * 1000);
+        
+        return `
+          <div class="order-card">
+            <div class="order-header" onclick="toggleOrderDetails('order-${index}')">
+              <div class="order-info">
+                <h3>Order ${order.orderId}${isRecent ? '<span class="recent-badge">New</span>' : ''}</h3>
+                <p class="order-date">${formattedDate}</p>
+              </div>
+              <div class="order-quick-info">
+                <div class="status-badge status-${order.status || 'received'}">
+                  ${getStatusIcon(order.status)} ${(order.status || 'RECEIVED').toUpperCase()}
+                </div>
+                <div>₹${(order.pricing?.total || 0).toFixed(2)} • ${order.items?.length || 0} items</div>
+                <span class="expand-arrow" id="arrow-${index}">▼</span>
+              </div>
+            </div>
+            <div class="order-details" id="order-${index}">
+              ${generateTrackingDetails(order)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      container.innerHTML = ordersHTML;
+    }
+
+    function generateTrackingDetails(order) {
+      return `
+        ${generateStatusProgress(order.status)}
+        ${order.trackingInfo?.trackingNumber ? generateTrackingInfo(order.trackingInfo) : ''}
+        ${order.adminNotes ? generateAdminNotes(order.adminNotes) : ''}
+        <div style="margin-top: 20px;">
+          <h4 style="margin-bottom: 15px; color: #2c3e50;">📦 Order Items</h4>
+          ${(order.items || []).map(item => `
+            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0;">
+              <span style="font-weight: 500;">${item.name || 'Unknown Item'}</span>
+              <span style="color: #666;">Qty: ${item.quantity || 1}</span>
+              <span style="color: #27ae60; font-weight: 600;">₹${((item.price || 50) * (item.quantity || 1)).toFixed(2)}</span>
+            </div>
+          `).join('')}
+          <div style="text-align: right; margin-top: 15px; font-size: 1.2rem; font-weight: bold; color: #27ae60;">
+            Total: ₹${(order.pricing?.total || 0).toFixed(2)}
+          </div>
+        </div>
+        <button class="refresh-status-btn" onclick="refreshOrderStatus('${order.orderId}')">
+          🔄 Refresh Status
+        </button>
+        ${order.updatedAt ? `<div style="margin-top: 10px; font-size: 0.8rem; color: #666;">Last updated: ${new Date(order.updatedAt).toLocaleString('en-IN')}</div>` : ''}
+      `;
+    }
+
+    function toggleOrderDetails(orderId) {
+      const details = document.getElementById(orderId);
+      const arrow = document.getElementById('arrow-' + orderId.split('-')[1]);
+      
+      if (details.classList.contains('expanded')) {
+        details.classList.remove('expanded');
+        arrow.classList.remove('rotated');
+      } else {
+        // Close all other expanded orders
+        document.querySelectorAll('.order-details.expanded').forEach(el => {
+          el.classList.remove('expanded');
+        });
+        document.querySelectorAll('.expand-arrow.rotated').forEach(el => {
+          el.classList.remove('rotated');
+        });
+        
+        // Open clicked order
+        details.classList.add('expanded');
+        arrow.classList.add('rotated');
+      }
+    }
+
+    async function searchOrderById(event) {
+      event.preventDefault();
+      
+      const orderId = document.getElementById('orderIdInput').value.trim();
+      
+      if (!orderId) {
+        alert('Please enter an Order ID');
+        return;
+      }
+      
+      console.log(`🔍 Searching for order: ${orderId}`);
+      
+      // Show loading
+      document.getElementById('ordersContent').innerHTML = `
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+          <p>Searching for order ${orderId}...</p>
+        </div>
+      `;
+      
+      try {
+        // First check in loaded orders
+        let foundOrder = allOrders.find(order => 
+          order.orderId.toLowerCase() === orderId.toLowerCase()
+        );
+        
+        // If not found locally, try fetching from server
+        if (!foundOrder) {
+          const response = await fetch(`http://localhost:3000/api/orders/id/${orderId}`);
+          if (response.ok) {
+            foundOrder = await response.json();
+            console.log('✅ Found order from server:', foundOrder);
+            console.log('📝 Admin notes in order:', foundOrder.adminNotes);
+          }
+        } else {
+          console.log('📝 Admin notes in local order:', foundOrder.adminNotes);
+        }
+        
+        if (foundOrder) {
+          displayOrders([foundOrder], `🔍 Search Results for "${orderId}"`);
+          
+          // Auto-expand the found order
+          setTimeout(() => {
+            const firstOrderDetails = document.querySelector('.order-details');
+            const firstArrow = document.querySelector('.expand-arrow');
+            if (firstOrderDetails && firstArrow) {
+              firstOrderDetails.classList.add('expanded');
+              firstArrow.classList.add('rotated');
+            }
+          }, 100);
+          
+        } else {
+          document.getElementById('ordersContent').innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <h3 class="empty-title">Order Not Found</h3>
+              <p class="empty-text">No order found with ID: <strong>${orderId}</strong></p>
+              <p style="color: #666; font-size: 0.9rem; margin: 10px 0;">Please check the Order ID and try again.</p>
+              <button onclick="showRecentOrders()" class="btn btn-primary">Show Recent Orders</button>
+            </div>
+          `;
+        }
+        
+        // Clear search input
+        document.getElementById('orderIdInput').value = '';
+        
+      } catch (error) {
+        console.error('❌ Error searching for order:', error);
+        document.getElementById('ordersContent').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">❌</div>
+            <h3 class="empty-title">Search Error</h3>
+            <p class="empty-text">Error searching for order: ${error.message}</p>
+            <button onclick="showRecentOrders()" class="btn btn-primary">Show Recent Orders</button>
+          </div>
+        `;
+      }
+    }
+
+    function showEmptyState() {
+      document.getElementById('ordersContent').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <h3 class="empty-title">No Orders Yet</h3>
+          <p class="empty-text">You haven't placed any orders yet. Start shopping to track your orders here!</p>
+          <a href="HOME/index.html" class="btn btn-primary">Start Shopping</a>
+        </div>
+      `;
+    }
+
+    // Helper functions (same as order-history.html)
+    function getStatusIcon(status) {
+      const icons = {
+        'received': '📝',
+        'processing': '⚙️',
+        'shipped': '🚚',
+        'delivered': '✅',
+        'cancelled': '❌'
+      };
+      return icons[status] || '📝';
+    }
+    
+    function generateStatusProgress(currentStatus) {
+      const steps = [
+        { status: 'received', label: 'Received', icon: '📝' },
+        { status: 'processing', label: 'Processing', icon: '⚙️' },
+        { status: 'shipped', label: 'Shipped', icon: '🚚' },
+        { status: 'delivered', label: 'Delivered', icon: '✅' }
+      ];
+      
+      const currentIndex = steps.findIndex(step => step.status === currentStatus);
+      const progressPercentage = currentIndex >= 0 ? ((currentIndex + 1) / steps.length) * 100 : 25;
+      
+      return `
+        <div class="status-progress">
+          <div class="progress-steps">
+            <div class="progress-line">
+              <div class="progress-line-fill" style="width: ${progressPercentage}%"></div>
+            </div>
+            ${steps.map((step, index) => `
+              <div class="progress-step">
+                <div class="step-icon ${index <= currentIndex ? 'completed' : index === currentIndex + 1 ? 'current' : 'pending'}">
+                  ${step.icon}
+                </div>
+                <div class="step-label">${step.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    
+    function generateTrackingInfo(trackingInfo) {
+      return `
+        <div class="tracking-info">
+          <div class="tracking-number">📦 Tracking Number: ${trackingInfo.trackingNumber}</div>
+          ${trackingInfo.courier ? `<div style="margin-top: 5px;">🚛 Courier: ${trackingInfo.courier}</div>` : ''}
+          ${trackingInfo.estimatedDelivery ? `<div style="margin-top: 5px; color: #666;">📅 Estimated Delivery: ${new Date(trackingInfo.estimatedDelivery).toLocaleDateString('en-IN')}</div>` : ''}
+        </div>
+      `;
+    }
+    
+    function generateAdminNotes(notes) {
+      return `
+        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 8px;">
+          <div style="font-weight: 600; color: #856404; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+            <span>📝</span> Admin Notes
+          </div>
+          <div style="color: #856404; font-size: 0.95rem; line-height: 1.4;">
+            ${notes}
+          </div>
+        </div>
+      `;
+    }
+    
+    // Refresh individual order status
+    async function refreshOrderStatus(orderId) {
+      try {
+        console.log(`🔄 Refreshing status for order: ${orderId}`);
+        
+        const response = await fetch(`http://localhost:3000/api/orders/id/${orderId}`);
+        if (response.ok) {
+          const updatedOrder = await response.json();
+          console.log(`✅ Updated order status: ${updatedOrder.status}`);
+          
+          // Update the order in our array
+          const orderIndex = allOrders.findIndex(o => o.orderId === orderId);
+          if (orderIndex !== -1) {
+            allOrders[orderIndex] = updatedOrder;
+          }
+          
+          // Reload current view
+          showRecentOrders();
+          
+          // Show notification
+          const notification = document.createElement('div');
+          notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+          `;
+          notification.innerHTML = `
+            <strong>✅ Status Updated!</strong><br>
+            Order ${orderId} is now: <strong>${updatedOrder.status.toUpperCase()}</strong>
+          `;
+          
+          document.body.appendChild(notification);
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.parentNode.removeChild(notification);
+            }
+          }, 3000);
+          
+        } else {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+      } catch (error) {
+        console.error('❌ Error refreshing order status:', error);
+        alert('Failed to refresh order status. Please try again.');
+      }
+    }
+
+    // Utility functions
+    function loadLocalStorageOrders() {
+      return JSON.parse(localStorage.getItem('orders') || '[]');
+    }
+
+    async function loadMongoDBOrders(userEmail) {
+      try {
+        console.log(`🌐 Fetching orders from MongoDB for: ${userEmail}`);
+        
+        const response = await fetch(`http://localhost:3000/api/orders/${encodeURIComponent(userEmail)}`);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        console.log(`✅ MongoDB returned ${data.length} orders`);
+        data.forEach(order => {
+          if (order.adminNotes) {
+            console.log(`📝 Order ${order.orderId} has admin notes: ${order.adminNotes}`);
+          }
+        });
+        return data;
+        
+      } catch (error) {
+        console.error('❌ MongoDB fetch error:', error);
+        return [];
+      }
+    }
+
+    function filterOrdersByUser(orders, userEmail) {
+      if (!userEmail) return [];
+      
+      return orders.filter(order => {
+        return order.customer && order.customer.email && 
+               order.customer.email.toLowerCase() === userEmail.toLowerCase();
+      });
+    }
+
+    function handleLogout() {
+      console.log('🚪 User logging out...');
+      
+      localStorage.removeItem('useremail');
+      localStorage.removeItem('username');
+      localStorage.removeItem('token');
+      
+      window.location.href = 'LOGIN/login.html';
+    }
+  </script>
+</body>
+</html>

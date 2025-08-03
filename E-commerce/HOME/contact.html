@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Shri Anand Advertisers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-flex">
+            <div class="nav-brand">
+                <span class="logo">Sri Anand Advertisers</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="contact-hero">
+                <div class="hero-content">
+                    <h1>Get in Touch With Us</h1>
+                    <p>We would love to hear from you! Reach out with any inquiries.</p>
+                    <button class="learn-more-btn" onclick="scrollToContact()">Learn More</button>
+                </div>
+            </section>
+
+            <!-- Contact Person Section -->
+            <section class="contact-person-section">
+                <div class="contact-person-card">
+                    <div class="person-info">
+                        <div class="person-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Raj+Kumar+Gaba&background=e2e8f0&color=1e293b&size=80" alt="Raj Kumar Gaba">
+                        </div>
+                        <div class="person-details">
+                            <h3>Raj Kumar Gaba</h3>
+                            <div class="person-roles">
+                                <span class="role-tag sales">Sales</span>
+                                <span class="role-tag support">Support</span>
+                            </div>
+                            <p class="person-title">Contact Person</p>
+                        </div>
+                    </div>
+                    <button class="call-now-btn" onclick="callNow()">Call Now</button>
+                </div>
+            </section>
+
+            <!-- Contact Information Section -->
+            <section class="contact-info-section" id="contact-info">
+                <h2>Contact Information</h2>
+                <div class="contact-info-grid">
+                    <div class="contact-info-card">
+                        <div class="contact-icon phone-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <h3>Phone Number</h3>
+                        <p class="contact-value">9350511096</p>
+                        <button class="contact-action-btn" onclick="callPhone('9350511096')">Call Now</button>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon email-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Email Address</h3>
+                        <p class="contact-value">sales@shrianandadvertisers.com</p>
+                        <button class="contact-action-btn" onclick="sendEmail('sales@shrianandadvertisers.com')">Send Email</button>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon location-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3>Business Address</h3>
+                        <p class="contact-value">1234 Marketing St,<br>Business City, Country</p>
+                        <button class="contact-action-btn" onclick="openMaps()">View on Map</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- General Inquiries Form -->
+            <section class="inquiries-section">
+                <h2>General Inquiries</h2>
+                <form class="inquiry-form" id="inquiryForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select or Type Message</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="quote">Request Quote</option>
+                                <option value="support">Customer Support</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="bulk-order">Bulk Order</option>
+                                <option value="custom">Custom Requirements</option>
+                            </select>
+                            <span class="error-message" id="subjectError"></span>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+                            <span class="error-message" id="messageError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="send-message-btn" id="submitBtn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-loading" style="display: none;">Sending...</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Additional Info Section -->
+            <section class="additional-info-section">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">🕒</div>
+                        <h3>Business Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                           Saturday: 10:00 AM - 4:00 PM<br>
+                           Sunday: Closed</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">🚚</div>
+                        <h3>Delivery Areas</h3>
+                        <p>Pan-India delivery available<br>
+                           Express delivery in major cities<br>
+                           International shipping on request</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">💼</div>
+                        <h3>Corporate Services</h3>
+                        <p>Bulk orders welcome<br>
+                           Custom branding solutions<br>
+                           Dedicated account manager</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-circle"></div>
+                        <div>
+                            <h4>© 2025 Shrianand Advertisers. All rights reserved.</h4>
+                            <p>Follow us on social media!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <div class="footer-links">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="terms.html">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <div class="success-icon">✅</div>
+                <h3>Message Sent Successfully!</h3>
+                <span class="close" onclick="closeSuccessModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                <p><strong>Reference ID:</strong> <span id="referenceId"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeSuccessModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="contact.js"></script>
+</body>
+</html>

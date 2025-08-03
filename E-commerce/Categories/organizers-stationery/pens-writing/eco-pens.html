@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eco Pens - Shri Anand Advertisers</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+      margin: 0;
+      color: #222;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .back-link {
+      color: #3777e6;
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .page-subtitle {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 24px;
+      max-width: 1050px;
+      margin: auto;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    
+    .product-info {
+      padding: 20px;
+    }
+    
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    
+    .product-desc {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    
+    .product-page {
+      font-size: 0.85rem;
+      color: #888;
+    }
+    
+    .eco-badge {
+      background: #27ae60;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../pens-writing.html" class="back-link">&larr; Back to Pens & Writing Instruments</a>
+    
+    <h1 class="page-title">Eco Pens</h1>
+    <p class="page-subtitle">Environmentally friendly pens and pencils made from sustainable materials (Pages: 60-61)</p>
+    
+    <div class="products-grid">
+      <!-- Placeholder product cards - you can add specific products here -->
+      <a href="#" class="product-card">
+        <img src="../../../assets/images/bamboo-pen.jpg" alt="Bamboo Eternal Pencil" class="product-image" />
+        <div class="product-info">
+          <div class="eco-badge">🌱 ECO-FRIENDLY</div>
+          <h3 class="product-name">Bamboo Eternal Pencil</h3>
+          <p class="product-desc">Sustainable bamboo pencil with endless writing</p>
+          <p class="product-page">Page: 60</p>
+        </div>
+      </a>
+      
+      <a href="#" class="product-card">
+        <img src="../../../assets/images/cork-pen.jpg" alt="Cork Barrel Pen" class="product-image" />
+        <div class="product-info">
+          <div class="eco-badge">🌱 ECO-FRIENDLY</div>
+          <h3 class="product-name">Cork Barrel Pen</h3>
+          <p class="product-desc">Natural cork finish with smooth writing</p>
+          <p class="product-page">Page: 61</p>
+        </div>
+      </a>
+      
+      <a href="#" class="product-card">
+        <img src="../../../assets/images/wheat-pen.jpg" alt="Wheat Straw Pen" class="product-image" />
+        <div class="product-info">
+          <div class="eco-badge">🌱 ECO-FRIENDLY</div>
+          <h3 class="product-name">Wheat Straw Pen</h3>
+          <p class="product-desc">Made from sustainable wheat straw material</p>
+          <p class="product-page">Page: 60</p>
+        </div>
+      </a>
+      
+      <a href="#" class="product-card">
+        <img src="../../../assets/images/triangle bamboo pen.jpg" alt="triangle bamboo Pen" class="product-image" />
+        <div class="product-info">
+          <div class="eco-badge">🌱 ECO-FRIENDLY</div>
+          <h3 class="product-name">Triangle Bamboo Pen</h3>
+          <p class="product-desc">Crafted from 100% recycled materials</p>
+          <p class="product-page">Page: 61</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

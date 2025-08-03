@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Gifting Catalogue</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Corporate Gifting</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="../HOME/index.html" class="active">Home</a></li>
+                    <li><a href="index.html">Corporate Solution</a></li>
+                    <li><a href="#">Cart</a></li>
+                    <li><a href="../LOGIN/login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active">Search</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Price Range</a></li>
+                    <li><a href="#">Availability</a></li>
+                    <li><a href="#">Brand</a></li>
+                    <li><a href="#">Occasion</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2>Our Corporate Gifting Catalogue</h2>
+                <p>Explore our extensive range of corporate gifts perfect for your business needs</p>
+            </div>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <h3>Filter Products</h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="apparel">Apparel</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="stationery">Stationery</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="price-range">Price Range</label>
+                        <select id="price-range" name="price-range">
+                            <option value="">All Prices</option>
+                            <option value="0-500">₹0 - ₹500</option>
+                            <option value="500-1000">₹500 - ₹1000</option>
+                            <option value="1000-2000">₹1000 - ₹2000</option>
+                            <option value="2000+">₹2000+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="availability">Availability</label>
+                        <select id="availability" name="availability">
+                            <option value="">All</option>
+                            <option value="in-stock">In Stock</option>
+                            <option value="out-of-stock">Out of Stock</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="brand">Brand</label>
+                        <select id="brand" name="brand">
+                            <option value="">All Brands</option>
+                            <option value="premium">Premium</option>
+                            <option value="standard">Standard</option>
+                            <option value="luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="occasion">Occasion</label>
+                        <select id="occasion" name="occasion">
+                            <option value="">All Occasions</option>
+                            <option value="corporate">Corporate Events</option>
+                            <option value="festivals">Festivals</option>
+                            <option value="appreciation">Employee Appreciation</option>
+                            <option value="client">Client Gifts</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="apply-filters-btn" onclick="applyFilters()">Apply Filters</button>
+            </section>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <h3>Available Products</h3>
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Follow us on social media</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

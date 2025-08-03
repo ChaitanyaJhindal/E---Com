@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Sri Anand Advertisers</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .checkout-header {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    
+    .checkout-header h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .progress-bar {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    
+    .progress-step {
+      display: flex;
+      align-items: center;
+      color: #95a5a6;
+    }
+    
+    .progress-step.active {
+      color: #3498db;
+      font-weight: bold;
+    }
+    
+    .progress-step.completed {
+      color: #27ae60;
+    }
+    
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ecf0f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    
+    .progress-step.active .step-number {
+      background: #3498db;
+      color: white;
+    }
+    
+    .progress-step.completed .step-number {
+      background: #27ae60;
+      color: white;
+    }
+    
+    .checkout-content {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 30px;
+    }
+    
+    .checkout-form {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .form-section {
+      margin-bottom: 30px;
+    }
+    
+    .form-section h3 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #34495e;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ecf0f1;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+    
+    .order-summary {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ecf0f1;
+    }
+    
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #3498db;
+    }
+    
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .item-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      margin-right: 15px;
+      object-fit: cover;
+    }
+    
+    .item-details {
+      flex: 1;
+    }
+    
+    .item-name {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .item-price {
+      color: #27ae60;
+      font-weight: bold;
+    }
+    
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border: 2px solid #ecf0f1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .payment-option:hover {
+      border-color: #3498db;
+      background: #f8f9fa;
+    }
+    
+    .payment-option.selected {
+      border-color: #3498db;
+      background: #e3f2fd;
+    }
+    
+    .payment-option input {
+      margin-right: 10px;
+      width: auto;
+    }
+    
+    .place-order-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    .place-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(39, 174, 96, 0.3);
+    }
+    
+    .back-to-cart {
+      display: inline-block;
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: color 0.3s ease;
+    }
+    
+    .back-to-cart:hover {
+      color: #2980b9;
+    }
+    
+    @media (max-width: 768px) {
+      .checkout-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .payment-methods {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="cart.html" class="back-to-cart">← Back to Cart</a>
+    
+    <div class="checkout-header">
+      <h1>Checkout</h1>
+      <div class="progress-bar">
+        <div class="progress-step active">
+          <div class="step-number">1</div>
+          <span>Shipping Details</span>
+        </div>
+        <div class="progress-step" style="margin: 0 20px;">
+          <div class="step-number">2</div>
+          <span>Payment</span>
+        </div>
+        <div class="progress-step">
+          <div class="step-number">3</div>
+          <span>Confirmation</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="checkout-content">
+      <div class="checkout-form">
+        <form id="checkoutForm">
+          <!-- Shipping Information -->
+          <div class="form-section">
+            <h3>Shipping Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company">
+            </div>
+          </div>
+          
+          <!-- Billing Address -->
+          <div class="form-section">
+            <h3>Billing Address</h3>
+            <div class="form-group">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" name="address" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" required>
+              </div>
+              <div class="form-group">
+                <label for="state">State *</label>
+                <select id="state" name="state" required>
+                  <option value="">Select State</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="West Bengal">West Bengal</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pincode">PIN Code *</label>
+                <input type="text" id="pincode" name="pincode" required>
+              </div>
+              <div class="form-group">
+                <label for="country">Country *</label>
+                <select id="country" name="country" required>
+                  <option value="India">India</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Payment Method -->
+          <div class="form-section">
+            <h3>Payment Method</h3>
+            <div class="payment-methods">
+              <div class="payment-option" onclick="selectPayment('cod')">
+                <input type="radio" name="payment" value="cod" id="cod" checked>
+                <label for="cod">Cash on Delivery</label>
+              </div>
+              <div class="payment-option" onclick="selectPayment('card')">
+                <input type="radio" name="payment" value="card" id="card">
+                <label for="card">Credit/Debit Card</label>
+              </div>
+              <div class="payment-option" onclick="selectPayment('upi')">
+                <input type="radio" name="payment" value="upi" id="upi">
+                <label for="upi">UPI Payment</label>
+              </div>
+              <div class="payment-option" onclick="selectPayment('netbanking')">
+                <input type="radio" name="payment" value="netbanking" id="netbanking">
+                <label for="netbanking">Net Banking</label>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Special Instructions -->
+          <div class="form-section">
+            <h3>Special Instructions</h3>
+            <div class="form-group">
+              <label for="instructions">Order Notes (Optional)</label>
+              <textarea id="instructions" name="instructions" rows="4" placeholder="Any special delivery instructions or customization details..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="order-items">
+          <!-- Cart items will be populated here -->
+        </div>
+        
+        <div class="summary-item">
+          <span>Subtotal:</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-item">
+          <span>Shipping:</span>
+          <span id="shipping">Free</span>
+        </div>
+        <div class="summary-item">
+          <span>Tax (18% GST):</span>
+          <span id="tax">$0.00</span>
+        </div>
+        <div class="summary-total">
+          <span>Total:</span>
+          <span id="total">$0.00</span>
+        </div>
+        
+        <button type="submit" class="place-order-btn" onclick="placeOrder()">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    
+    // Product pricing data
+    const productPrices = {
+      'b144': 82, 'b154': 56, 'b50': 45, 'b107': 38, 'b109': 42, 'b124': 35,
+      'b132': 40, 'b180': 48, 'b108': 52, 'b120': 65, 'b126': 38, 'b178': 58,
+      'b121': 32, 'b163': 36, 'b169': 75, 'b135': 70, 'b140': 68, 'b142': 72,
+      'b113': 45, 'b127': 42, 'b175': 48, 'b158': 85, 'b159': 88, 'b164': 82,
+      'd301': 120, 'd302': 135, 'd303': 150, 'd304': 110, 'd201': 35, 'd202': 42,
+      'd203': 38, 'd204': 48, 'd101': 28, 'd102': 32, 'd103': 25, 'd104': 30,
+      'd401': 65, 'd402': 72, 'd403': 68, 'd404': 75
+    };
+    
+    const productImages = {
+      'b144': 'assets/images/b144.jpg', 'b154': 'assets/images/b154.jpg',
+      'b50': 'assets/images/b50.jpg', 'b107': 'assets/images/b107.jpg',
+      'b109': 'assets/images/b109.jpg', 'b124': 'assets/images/b124.jpg',
+      'b132': 'assets/images/b132.jpg', 'b180': 'assets/images/b180.jpg',
+      'b108': 'assets/images/b108.jpg', 'b120': 'assets/images/b120.jpg',
+      'b126': 'assets/images/b126.jpg', 'b178': 'assets/images/b178.jpg',
+      'b121': 'assets/images/b121.jpg', 'b163': 'assets/images/b163.jpg',
+      'b169': 'assets/images/b169.jpg', 'b135': 'assets/images/b135.jpg',
+      'b140': 'assets/images/b140.jpg', 'b142': 'assets/images/b142.jpg',
+      'b113': 'assets/images/b113.jpg', 'b127': 'assets/images/b127.jpg',
+      'b175': 'assets/images/b175.jpg', 'b158': 'assets/images/b158.jpg',
+      'b159': 'assets/images/b159.jpg', 'b164': 'assets/images/b164.jpg',
+      'd301': 'assets/images/diaries.jpg', 'd302': 'assets/images/diaries.jpg',
+      'd303': 'assets/images/diaries.jpg', 'd304': 'assets/images/diaries.jpg',
+      'd201': 'assets/images/diaries.jpg', 'd202': 'assets/images/diaries.jpg',
+      'd203': 'assets/images/diaries.jpg', 'd204': 'assets/images/diaries.jpg',
+      'd101': 'assets/images/diaries.jpg', 'd102': 'assets/images/diaries.jpg',
+      'd103': 'assets/images/diaries.jpg', 'd104': 'assets/images/diaries.jpg',
+      'd401': 'assets/images/diaries.jpg', 'd402': 'assets/images/diaries.jpg',
+      'd403': 'assets/images/diaries.jpg', 'd404': 'assets/images/diaries.jpg'
+    };
+    
+    function loadOrderSummary() {
+      const orderItemsContainer = document.getElementById('order-items');
+      let subtotal = 0;
+      
+      if (cart.length === 0) {
+        orderItemsContainer.innerHTML = '<p>Your cart is empty</p>';
+        return;
+      }
+      
+      orderItemsContainer.innerHTML = cart.map(item => {
+        const price = item.price || productPrices[item.id] || 50;
+        const image = item.image || productImages[item.id] || 'assets/images/notebooks.jpg';
+        const itemTotal = price * item.quantity;
+        subtotal += itemTotal;
+        
+        return `
+          <div class="cart-item">
+            <img src="${image}" alt="${item.name}" class="item-image" onerror="this.src='assets/images/notebooks.jpg'">
+            <div class="item-details">
+              <div class="item-name">${item.name}</div>
+              <div>Qty: ${item.quantity} | Branding: ${item.branding}</div>
+              <div class="item-price">$${itemTotal.toFixed(2)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      const tax = subtotal * 0.18; // 18% GST
+      const total = subtotal + tax;
+      
+      document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+    }
+    
+    function checkLoggedInUser() {
+      const userEmail = localStorage.getItem('useremail');
+      const username = localStorage.getItem('username');
+      
+      console.log('🔍 Checking logged-in user:', { userEmail, username });
+      
+      // First, clear any existing email field content
+      const emailField = document.getElementById('email');
+      emailField.value = '';
+      emailField.removeAttribute('readonly');
+      emailField.style.backgroundColor = '';
+      
+      // Remove any existing logged-in indicators
+      const existingIndicators = document.querySelectorAll('[data-login-indicator]');
+      existingIndicators.forEach(indicator => indicator.remove());
+      
+      if (userEmail && username && userEmail.trim() !== '') {
+        // User is logged in - show info and pre-fill form
+        const firstNameField = document.getElementById('firstName');
+        const lastNameField = document.getElementById('lastName');
+        
+        // Add logged-in indicator
+        const emailGroup = emailField.parentElement;
+        emailGroup.insertAdjacentHTML('beforeend', `
+          <div data-login-indicator style="margin-top: 5px; padding: 8px; background: #e8f5e8; border: 1px solid #4caf50; border-radius: 4px; font-size: 14px; color: #2e7d32;">
+            ✅ <strong>Logged in as:</strong> ${username} (${userEmail})<br>
+            <small>Orders will be saved to your account automatically</small>
+          </div>
+        `);
+        
+        // Pre-fill fields with fresh data
+        emailField.value = userEmail.trim();
+        emailField.style.backgroundColor = '#f0f8f0';
+        emailField.setAttribute('readonly', true);
+        
+        const names = username.split(' ');
+        if (names.length >= 1) firstNameField.value = names[0];
+        if (names.length >= 2) lastNameField.value = names.slice(1).join(' ');
+        
+        console.log(`✅ Checkout form pre-filled for logged-in user: ${username} (${userEmail})`);
+      } else {
+        console.log('ℹ️ No logged-in user detected - form available for guest checkout');
+      }
+    }
+    
+    function selectPayment(method) {
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      event.currentTarget.classList.add('selected');
+      document.getElementById(method).checked = true;
+    }
+    
+    function placeOrder() {
+      const form = document.getElementById('checkoutForm');
+      const formData = new FormData(form);
+      
+      // Basic validation
+      const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'state', 'pincode'];
+      for (let field of requiredFields) {
+        if (!formData.get(field)) {
+          alert(`Please fill in the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
+          return;
+        }
+      }
+      
+      // Email validation
+      const email = formData.get('email');
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address');
+        return;
+      }
+      
+      // Phone validation
+      const phone = formData.get('phone');
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number');
+        return;
+      }
+      
+      // PIN code validation
+      const pincode = formData.get('pincode');
+      if (!/^\d{6}$/.test(pincode)) {
+        alert('Please enter a valid 6-digit PIN code');
+        return;
+      }
+      
+      if (cart.length === 0) {
+        alert('Your cart is empty');
+        return;
+      }
+      
+      // Create order object
+      const currentUserEmail = localStorage.getItem('useremail');
+      const currentUsername = localStorage.getItem('username');
+      const isLoggedIn = currentUserEmail && currentUsername;
+      
+      // If user is logged in, use their email for the order, otherwise use form email
+      const orderEmail = isLoggedIn ? currentUserEmail : formData.get('email');
+      const customerName = isLoggedIn ? 
+        currentUsername.split(' ') : 
+        [formData.get('firstName'), formData.get('lastName')];
+      
+      console.log(`🛒 Creating order - Logged in: ${isLoggedIn}`);
+      console.log(`📧 Using email: ${orderEmail} ${isLoggedIn ? '(from session)' : '(from form)'}`);
+      
+      const orderData = {
+        customer: {
+          firstName: customerName[0] || formData.get('firstName'),
+          lastName: customerName[1] || formData.get('lastName'),
+          email: orderEmail,  // Use logged-in user's email if available
+          phone: formData.get('phone'),
+          company: formData.get('company')
+        },
+        address: {
+          street: formData.get('address'),
+          city: formData.get('city'),
+          state: formData.get('state'),
+          pincode: formData.get('pincode'),
+          country: formData.get('country')
+        },
+        items: cart,
+        payment: formData.get('payment'),
+        instructions: formData.get('instructions'),
+        timestamp: new Date().toISOString()
+      };
+      
+      // Show loading state
+      const placeOrderBtn = document.querySelector('.place-order-btn');
+      const originalText = placeOrderBtn.textContent;
+      placeOrderBtn.textContent = 'Processing Order...';
+      placeOrderBtn.disabled = true;
+      
+      // Send order to backend
+      fetch('http://localhost:3000/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(orderData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.orderId) {
+          // Store order locally as backup and for order confirmation page
+          const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+          const orderWithId = { ...orderData, orderId: data.orderId };
+          orders.push(orderWithId);
+          localStorage.setItem('orders', JSON.stringify(orders));
+          
+          // Check if user is already logged in
+          const currentUserEmail = localStorage.getItem('useremail');
+          const currentUsername = localStorage.getItem('username');
+          const currentToken = localStorage.getItem('token');
+          
+          // Only auto-login if no user is currently logged in
+          if (!currentUserEmail || !currentUsername || !currentToken) {
+            localStorage.setItem('useremail', orderData.customer.email);
+            localStorage.setItem('username', `${orderData.customer.firstName} ${orderData.customer.lastName}`);
+            localStorage.setItem('token', 'order-token-' + Date.now());
+            console.log(`✅ Auto-logged in user: ${orderData.customer.email}`);
+          } else {
+            console.log(`✅ Order placed by logged in user: ${currentUserEmail} (keeping existing session)`);
+            console.log(`📧 Order email: ${orderData.customer.email}`);
+          }
+          
+          // Clear cart
+          localStorage.removeItem('cart');
+          
+          // Redirect to order confirmation page
+          window.location.href = 'order-confirmation.html';
+        } else {
+          throw new Error(data.msg || 'Failed to place order');
+        }
+      })
+      .catch(error => {
+        console.error('Order placement error:', error);
+        
+        // Fallback to local storage if backend fails
+        const orderWithId = { ...orderData, orderId: 'SA' + Date.now() };
+        const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        orders.push(orderWithId);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        
+        // Check if user is already logged in
+        const currentUserEmail = localStorage.getItem('useremail');
+        const currentUsername = localStorage.getItem('username');
+        const currentToken = localStorage.getItem('token');
+        
+        // Only auto-login if no user is currently logged in
+        if (!currentUserEmail || !currentUsername || !currentToken) {
+          localStorage.setItem('useremail', orderData.customer.email);
+          localStorage.setItem('username', `${orderData.customer.firstName} ${orderData.customer.lastName}`);
+          localStorage.setItem('token', 'offline-token-' + Date.now());
+          console.log(`✅ Auto-logged in user (offline): ${orderData.customer.email}`);
+        } else {
+          console.log(`✅ Order placed by logged in user (offline): ${currentUserEmail} (keeping existing session)`);
+          console.log(`📧 Order email: ${orderData.customer.email}`);
+        }
+        
+        alert('Order placed successfully! (Offline mode)\n\nYour order has been saved locally.');
+        
+        // Clear cart
+        localStorage.removeItem('cart');
+        
+        // Redirect to order confirmation page
+        window.location.href = 'order-confirmation.html';
+      })
+      .finally(() => {
+        // Reset button state
+        placeOrderBtn.textContent = originalText;
+        placeOrderBtn.disabled = false;
+      });
+    }
+    
+    // Load order summary and check for logged-in user on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      loadOrderSummary();
+      checkLoggedInUser();
+    });
+  </script>
+</body>
+</html>

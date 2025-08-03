@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fafafc; margin: 0; color: #222; }
+    .container { max-width: 900px; margin: 36px auto; background: #fff; padding: 32px 24px; border-radius: 12px; box-shadow: 0 4px 24px 0 rgba(0,0,0,0.10);}
+    h1 { font-size: 2rem; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+    th, td { padding: 12px 8px; text-align: left; font-size: 1.07rem; }
+    th { background: #f8f8f8; font-weight: 700; }
+    tr:not(:last-child) { border-bottom: 1px solid #eee; }
+    .cart-img { width: 62px; height: 62px; object-fit: cover; border-radius: 9px; background: #eee; }
+    .qty-input { width: 50px; text-align: center; font-size: 1rem; padding: 5px; border-radius: 5px; border: 1px solid #ccc; }
+    .remove-btn { color: #b90000; background: none; border: none; cursor: pointer; font-size: 1.1rem; font-weight: bold; }
+    .cart-totals { margin-top: 10px; }
+    .totals-table { width: 300px; margin-bottom: 20px; }
+    .totals-table td { padding: 8px 0; }
+    .promo-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .promo-input { flex:1; padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
+    .promo-btn { padding: 8px 22px; border-radius: 5px; border: none; background: #222; color: #fff; font-weight: 600; cursor: pointer;}
+    .checkout-btn { background: #e53935; color: #fff; font-size: 1.15rem; font-weight: 700; border: none; border-radius: 8px; padding: 13px 38px; cursor: pointer; }
+    .checkout-btn:hover { background: #b71c1c; }
+    .empty { color: #888; padding: 30px 0; text-align: center;}
+    @media (max-width: 960px) { .container {padding: 20px 2vw;} .totals-table {width: 100%;} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Your Cart</h1>
+    <div id="cart-list"></div>
+    <div class="cart-totals">
+      <div class="promo-row">
+        <input type="text" id="promoInput" class="promo-input" placeholder="If you have a promo code, enter it here">
+        <button class="promo-btn" onclick="applyPromo()">Submit</button>
+      </div>
+      <table class="totals-table">
+        <tr><td>Subtotal</td><td id="subtotal">$0</td></tr>
+        <tr><td>Shipping Fee</td><td id="shipping">Free</td></tr>
+        <tr><td><b>Total</b></td><td id="total"><b>$0</b></td></tr>
+      </table>
+      <button class="checkout-btn" id="checkoutBtn">PROCEED TO CHECKOUT</button>
+    </div>
+  </div>
+  <script>
+    // Example default cart for demo:
+    // localStorage.setItem("cart", JSON.stringify([
+    //   {id:"b144", name:"Eco Notebook - B144", price:82, image:"../../assets/images/b144.jpg", branding:"Screen Print", quantity:2},
+    //   {id:"b154", name:"Eco Notebook - B154", price:56, image:"../../assets/images/b154.jpg", branding:"UV Print", quantity:1}
+    // ]));
+
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const cartDiv = document.getElementById('cart-list');
+
+    function renderCart() {
+      cartDiv.innerHTML = "";
+      if (cart.length === 0) {
+        cartDiv.innerHTML = '<div class="empty">Your cart is empty.</div>';
+        document.getElementById('subtotal').textContent = '$0';
+        document.getElementById('total').textContent = '$0';
+        return;
+      }
+
+      let rows = `
+      <table>
+        <thead>
+          <tr>
+            <th>Products</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Branding</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      let subtotal = 0;
+      cart.forEach((item, idx) => {
+        const imgSrc = item.image ? item.image : "";
+        const price = item.price ? item.price : 0;
+        const total = price * item.quantity;
+        subtotal += total;
+        rows += `
+          <tr>
+            <td><img src="${imgSrc}" alt="${item.name}" class="cart-img"></td>
+            <td>${item.name}</td>
+            <td>$${price}</td>
+            <td>${item.branding || ""}</td>
+            <td>
+              <input type="number" min="1" class="qty-input" data-idx="${idx}" value="${item.quantity}">
+            </td>
+            <td>$${total}</td>
+            <td><button class="remove-btn" data-idx="${idx}">&times;</button></td>
+          </tr>
+        `;
+      });
+
+      rows += "</tbody></table>";
+      cartDiv.innerHTML = rows;
+
+      document.getElementById('subtotal').textContent = '$' + subtotal;
+      document.getElementById('total').textContent = '$' + subtotal;
+    }
+
+    // Remove item logic
+    cartDiv.addEventListener('click', function(e) {
+      if (e.target.classList.contains('remove-btn')) {
+        const idx = e.target.getAttribute('data-idx');
+        cart.splice(idx, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    // Quantity change logic
+    cartDiv.addEventListener('change', function(e) {
+      if (e.target.classList.contains('qty-input')) {
+        const idx = e.target.getAttribute('data-idx');
+        let val = parseInt(e.target.value, 10);
+        if (isNaN(val) || val < 1) val = 1;
+        cart[idx].quantity = val;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    // Dummy promo logic
+    function applyPromo() {
+      const promo = document.getElementById('promoInput').value.trim();
+      alert(promo ? `Promo code "${promo}" applied! (Demo only)` : "Enter a valid promo code.");
+    }
+
+    // Dummy checkout
+    document.getElementById('checkoutBtn').onclick = function() {
+      alert("Proceeding to checkout! (Demo only)");
+      // Here, you could submit the cart, or clear it:
+      // localStorage.removeItem("cart");
+      // renderCart();
+    };
+
+    renderCart();
+  </script>
+</body>
+</html>

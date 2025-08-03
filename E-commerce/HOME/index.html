@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shri Anand Advertisers - Corporate Gifting</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-flex">
+      <div class="nav-brand">
+        <span class="logo">Sri Anand Advertisers</span>
+        <button class="location-btn nav-location">
+          <span class="location-icon">📍</span>
+          <span class="location-text">Where to Deliver</span>
+          <span class="location-caret">▼</span>
+        </button>
+      </div>
+      <div class="nav-search">
+        <input type="text" class="search-input" placeholder="Search for Gifts">
+        <button class="search-btn">🔍</button>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="../corporate-gifting/index.html" class="nav-link">Corporate Solutions</a>
+        <a href="../cart.html" class="nav-link cart-link">
+          <span class="cart-icon">🛒</span> 
+          Cart 
+          <span id="cart-count" class="cart-count" style="display: none;">0</span>
+        </a>
+        <!-- LOGIN LINK (will be hidden after login) -->
+        <a href="../LOGIN/login.html" class="nav-link login-link">
+          <span class="login-icon">👤</span> Login
+        </a>
+        <!-- PROFILE DROPDOWN (hidden by default, shown after login) -->
+        <div class="profile-dropdown" id="profileDropdown" style="display: none;">
+          <button class="profile-toggle" id="profileToggleBtn">
+            <span id="profileAvatar" class="profile-avatar"></span>
+          </button>
+          <div class="dropdown-content" id="dropdownContent">
+            <div class="user-info">
+              <span class="avatar-big" id="dropdownAvatar"></span>
+              <div>
+                <div class="user-name" id="profileName">Username</div>
+                <div class="user-email" id="profileEmail">user@example.com</div>
+              </div>
+            </div>
+            <hr />
+            <a href="#" class="dropdown-item"><span class="dropdown-icon">👤</span> Profile</a>
+            <a href="../track-order.html" class="dropdown-item"><span class="dropdown-icon">🚚</span> Track Order</a>
+            <a href="../order-history.html" class="dropdown-item"><span class="dropdown-icon">📦</span> Order History</a>
+            <a href="../admin-orders.html" class="dropdown-item admin-only" id="adminPanelLink" style="color: #e74c3c; font-weight: bold; display: none;"><span class="dropdown-icon">🛠️</span> Admin Panel</a>
+            <a href="#" class="dropdown-item"><span class="dropdown-icon">📞</span> Contact Us</a>
+            <a href="#" class="dropdown-item logout-link" onclick="logout()"><span class="dropdown-icon">🔓</span> Logout</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <p id="welcomeMessage" style="font-size: 18px; font-weight: bold; color: green;"></p>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Your Partner in Corporate Gifting for 25 Years</h1>
+          <p>India's most trusted Corporate Gifting & Printing Specialists</p>
+          <div class="search-bar">
+            <select class="search-dropdown">
+              <option>Browse all</option>
+              <option>Organizers-Stationery</option>
+              <option>Drinkware & Kitchenware</option>
+              <option>Electronics & Gadgets</option>
+              <option>Bags & Travel Essentials</option>
+              <option>Lifestyle & Gifting</option>
+              <option>Custom Apparel</option>
+            </select>
+            <button class="location-btn">Choose a location</button>
+          </div>
+        </div>
+<div class="hero-image">
+  <img src="clients/logo.png" alt="Sri Anand Advertisers Logo" class="hero-logo-img">
+</div>
+ 
+
+  </section>
+
+  <!-- Browse by Category -->
+  <section class="categories">
+    <div class="category-grid">
+    
+      <a href="../categories/organizers-stationery.html" class="category-card">
+        <img src="../categories/images/OE1.png" alt="organizers-stationery" class="category-icon" />
+        <h3>Organizers-Stationery</h3>
+        <p>Pens, Diaries, Organizers</p>
+      </a>
+      
+      <a href="../categories/drinkware-kitchenware.html" class="category-card">
+        <img src="../categories/images/drink2.png" alt="Drinkware & Kitchenware" class="category-icon" />
+        <h3>Drinkware & Kitchenware</h3>
+        <p>Bottles, Mugs, Lunch Boxes</p>
+      </a>
+      
+      <a href="../categories/electronics-gadgets.html" class="category-card">
+        <img src="../categories/images/watch.png" alt="Electronics & Gadgets" class="category-icon" />
+        <h3>Electronics & Gadgets</h3>
+        <p>Power Banks, Lamps, Mobile Accessories</p>
+      </a>
+      
+      <a href="../categories/bags-travel.html" class="category-card">
+        <img src="../categories/images/bagpack.png" alt="Bags & Travel Essentials" class="category-icon" />
+        <h3>Bags & Travel Essentials</h3>
+        <p>Backpacks, Travel Accessories</p>
+      </a>
+      
+      <a href="../categories/lifestyle-gifting.html" class="category-card">
+        <img src="../categories/images/clock3.png" alt="Lifestyle & Gifting" class="category-icon" />
+        <h3>Lifestyle & Gifting</h3>
+        <p>Keychains, Gift Sets, Home Items</p>
+      </a>
+      
+      <a href="../categories/custom-apparel.html" class="category-card">
+        <img src="../categories/images/t-shirt.png" alt="Custom Apparel" class="category-icon" />
+        <h3>Custom Apparel</h3>
+        <p>T-Shirts, Caps</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="features">
+    <div class="container">
+      <h2>Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon truck-icon">🚚</div>
+          <p class="feature-label">Fast Delivery</p>
+          <h3>2 Day Pan-India Delivery</h3>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon discount-icon">💰</div>
+          <p class="feature-label">Bulk Discount</p>
+          <h3>Orders of 50+ Items</h3>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon custom-icon">🎨</div>
+          <p class="feature-label">Customization</p>
+          <h3>With Your Logo</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted by Leading Brands -->
+  <section class="testimonials">
+    <div class="container">
+      <h2>Trusted by Leading Brands</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-logo">TATA</div>
+          <p>"Fast delivery to client and quality is understood with our requirements."</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-logo">Airtel</div>
+          <p>"Exceptional service and high quality products."</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-logo">Bajaj</div>
+          <p>"Creative solutions that truly represent our company."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients Carousel Section -->
+  <section class="clients-carousel">
+    <div class="container">
+      <h2>Our Clients</h2>
+      <div class="carousel-wrapper">
+        <div class="carousel-track">
+          <img src="clients/bhima.png" alt="Bhima">
+          <img src="clients/careerwill.png" alt="Careerwill">
+          <img src="clients/joyalukkas.png" alt="Joyalukkas">
+          <img src="clients/brahmos aerospace.jpeg" alt="BrahMos Aerospace">
+          <img src="clients/bangur cement.jpg" alt="Bangur Cement">
+          <img src="clients/unacademy.png" alt="Unacademy">
+          <img src="clients/chawla band.png" alt="Chawla Band">
+          <img src="clients/meesho.avif" alt="Meesho">
+          <img src="clients/shree ganesh jewellers.png" alt="Shree Ganesh Jewellers">
+          <img src="clients/bobby chemmanur.png" alt="Boby Chemmannur">
+          <img src="clients/apollo gold.jpeg" alt="Apollo Gold">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <!-- <div class="footer-logo">
+            <div class="logo-circle"></div>
+          </div> -->
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="footer-contact">
+          <p>Corporate Gifts | Bulk Printing | 9350011704</p>
+          <p>Follow us on social media</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lifestyle & Gifting - Shri Anand Advertisers</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f7f7;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .back-link {
+      color: #3777e6;
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+    <a href="../HOME/index.html" class="back-link">&larr; Back to Home</a>
+
+  <h1>Lifestyle & Gifting</h1>
+
+  <div class="grid">
+
+    <a href="lifestyle-gifting/keychains.html" class="card">
+      <img src="../assets/images/keychains.jpg" alt="Keychains">
+      <div class="card-title">Keychains</div>
+    </a>
+
+    <a href="lifestyle-gifting/gift-sets-kits.html" class="card">
+      <img src="../assets/images/gift-sets.jpg" alt="Gift Sets & Curated Kits">
+      <div class="card-title">Gift Sets & Curated Kits</div>
+    </a>
+
+    <a href="lifestyle-gifting/home-personal.html" class="card">
+      <img src="../assets/images/home-personal.jpg" alt="Home & Personal Items">
+      <div class="card-title">Home & Personal Items</div>
+    </a>
+
+  </div>
+
+</body>
+</html>

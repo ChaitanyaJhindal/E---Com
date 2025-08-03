@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Designer Diaries</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto 0 auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px 0 rgba(0,0,0,0.09);
+    }
+    h1 {
+      text-align: center;
+      color: #175b8c;
+      margin-bottom: 32px;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 24px;
+      max-width: 1050px;
+      margin: auto;
+    }
+    .notebook-card {
+      background: #fff;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      padding: 18px 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .notebook-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.14);
+    }
+    .notebook-card img {
+      width: 100%;
+      max-width: 140px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f2f2f2;
+      margin-bottom: 13px;
+    }
+    .notebook-title {
+      font-size: 1.13rem;
+      font-weight: 700;
+      color: #175b8c;
+      margin-bottom: 2px;
+    }
+    .notebook-desc {
+      font-size: 0.98rem;
+      color: #555;
+    }
+    .back-link {
+      color: #3777e6;
+      text-decoration: none;
+      font-size: 1.06rem;
+      margin-bottom: 16px;
+      display: inline-block;
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      color: #174296;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../../organizers-stationery/diaries.html" class="back-link">← Back to Diaries</a>
+
+    <h1>Designer Diaries</h1>
+    <div class="notebook-grid">
+    <a href="d401.html" class="notebook-card">
+      <img src="../../../assets/images/des1.jpg" alt="Designer Diary D401" />
+      <div class="notebook-title">Designer Diary D401</div>
+      <div class="notebook-desc">Artistic masterpiece diary with hand-crafted cover design.</div>
+    </a>
+    <a href="d402.html" class="notebook-card">
+      <img src="../../../assets/images/des2.jpg" alt="Designer Diary D402" />
+      <div class="notebook-title">Designer Diary D402</div>
+      <div class="notebook-desc">Contemporary geometric design diary with modern aesthetics.</div>
+    </a>
+    <a href="d403.html" class="notebook-card">
+      <img src="../../../assets/images/des3.jpg" alt="Designer Diary D403" />
+      <div class="notebook-title">Designer Diary D403</div>
+      <div class="notebook-desc">Vintage-inspired designer diary with classic motifs.</div>
+    </a>
+    <a href="d404.html" class="notebook-card">
+      <img src="../../../assets/images/des4.jpg" alt="Designer Diary D404" />
+      <div class="notebook-title">Designer Diary D404</div>
+      <div class="notebook-desc">Ultra-luxury designer diary with platinum accents.</div>
+    </a>
+    </div>
+  </div>
+</body>
+</html>
+</body>
+</html>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #FA8072 0%, #FF69B4 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      color: white;
+    }
+
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 20px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+    }
+
+    .back-link:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-5px);
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(250,128,114,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .product-card:hover::before {
+      left: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .product-image {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 20px;
+      border-radius: 10px;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #FA8072;
+      border: 3px solid #e9ecef;
+    }
+
+    .product-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .product-card p {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .price-tag {
+      background: linear-gradient(135deg, #FA8072 0%, #FF69B4 100%);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .view-btn {
+      background: transparent;
+      color: #FA8072;
+      border: 2px solid #FA8072;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .view-btn:hover {
+      background: #FA8072;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      
+      .header h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="../../organizers-stationery/diaries.html" class="back-link">
+        ← Back to Diaries
+      </a>
+      <h1>Designer Diaries</h1>
+      <p>Artistic diaries with unique designs</p>
+    </div>
+
+    <div class="products-grid">
+      <a href="d401.html" class="product-card">
+        <div class="product-image">🎨</div>
+        <h3>Designer Diary - D401</h3>
+        <p>Mandala art diary with handcrafted cover</p>
+        <div class="price-tag">$65</div>
+        <span class="view-btn">View Details</span>
+      </a>
+
+      <a href="d402.html" class="product-card">
+        <div class="product-image">🌸</div>
+        <h3>Designer Diary - D402</h3>
+        <p>Floral embossed diary with silk ribbon</p>
+        <div class="price-tag">$72</div>
+        <span class="view-btn">View Details</span>
+      </a>
+
+      <a href="d403.html" class="product-card">
+        <div class="product-image">🌟</div>
+        <h3>Designer Diary - D403</h3>
+        <p>Galaxy theme diary with holographic cover</p>
+        <div class="price-tag">$68</div>
+        <span class="view-btn">View Details</span>
+      </a>
+
+      <a href="d404.html" class="product-card">
+        <div class="product-image">🦋</div>
+        <h3>Designer Diary - D404</h3>
+        <p>Butterfly motif diary with 3D embellishments</p>
+        <div class="price-tag">$75</div>
+        <span class="view-btn">View Details</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
